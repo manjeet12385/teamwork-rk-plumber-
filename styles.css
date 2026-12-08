@@ -35,8 +35,6 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 html {
@@ -1621,7 +1619,7 @@ p.subtitle {
   position: relative;
   width: 100%;
   aspect-ratio: 9 / 16;
-  background-color: #000000;
+  background-color: transparent;
   overflow: hidden;
 }
 
@@ -1634,7 +1632,7 @@ p.subtitle {
 
 .video-card-meta {
   padding: 1.25rem;
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: 0.5rem;
   background: #12151c;
@@ -5033,13 +5031,13 @@ body.nav-open .quick-contact-dock {
 }
 
 .home-services-section video.card-img {
-  object-fit: contain;
+  object-fit: cover;
   background-color: transparent;
 }
 
 .video-frame-container video {
-  object-fit: contain;
-  background-color: #000000;
+  object-fit: cover;
+  background-color: transparent;
 }
 
 .home-services-section video.card-img:fullscreen,
@@ -5136,4 +5134,182 @@ body.nav-open .quick-contact-dock {
   .video-thumbnail-play {
     transition: none;
   }
+}
+
+@media (max-width: 640px) {
+  .videos-grid-showcase,
+  .photo-gallery-grid,
+  .home-page .project-gallery-staggered,
+  .home-page .home-projects-section .project-gallery-staggered,
+  .home-page .home-services-section .cards-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.5rem, 2.5vw, 0.85rem);
+  }
+
+  .video-showcase-card,
+  .photo-gallery-card,
+  .home-page .project-gallery-item,
+  .home-page .home-services-section .service-card {
+    min-width: 0;
+  }
+
+  .photo-card-img-holder {
+    height: clamp(150px, 52vw, 220px);
+  }
+
+  .video-card-meta,
+  .photo-card-body {
+    padding: 0.7rem;
+  }
+
+  .video-badge,
+  .photo-category-tag {
+    font-size: 0.66rem;
+  }
+
+  .video-card-title,
+  .photo-card-title {
+    font-size: 0.9rem;
+  }
+
+  .video-card-desc {
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .video-card-meta,
+  .photo-card-body {
+    padding: 0.55rem;
+  }
+
+  .video-card-title,
+  .photo-card-title {
+    font-size: 0.82rem;
+  }
+
+  .video-card-desc {
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .video-card-meta,
+  .photo-card-body,
+  .home-page .project-badge-tag {
+    display: none;
+  }
+
+  .video-frame-container video,
+  .home-page .home-services-section video.card-img {
+    object-fit: cover;
+    background-color: transparent;
+  }
+
+  .photo-card-img-holder,
+  .home-page .home-projects-section .project-gallery-item {
+    height: auto;
+    aspect-ratio: 3 / 4;
+  }
+
+  .photo-card-img,
+  .home-page .home-projects-section .project-gallery-item img {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: cover;
+    background: transparent;
+  }
+
+  .photo-card-img.portrait-photo {
+    background: transparent;
+  }
+}
+
+@media (max-width: 1024px) {
+  .video-card-meta,
+  .photo-card-body,
+  .home-page .project-badge-tag {
+    display: none;
+  }
+
+  .video-frame-container video,
+  .home-page .home-services-section video.card-img {
+    object-fit: cover;
+    background-color: transparent;
+  }
+
+  .photo-card-img,
+  .photo-card-img.portrait-photo {
+    object-fit: cover;
+    background: transparent;
+  }
+}
+
+:root {
+  --color-text-muted: #50514a;
+  --color-secondary: #50514a;
+}
+
+html {
+  font-size: 17px;
+}
+
+body {
+  color: var(--color-text-main);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+p,
+li {
+  line-height: 1.7;
+}
+
+p.subtitle {
+  color: var(--color-text-muted);
+  font-size: clamp(1.1rem, 1.05rem + 0.25vw, 1.25rem);
+  font-weight: 500;
+}
+
+.btn,
+button,
+input,
+select,
+textarea,
+label {
+  font-size: 1rem;
+}
+
+.btn,
+button,
+label {
+  font-weight: 650;
+}
+
+.nav-link,
+.dropdown-link {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+small,
+.badge-tagline,
+.project-badge-tag,
+.service-card-index,
+.photo-category-tag,
+.video-badge {
+  font-size: 0.875rem;
+  font-weight: 700;
 }
